@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Inputs</title><link rel="stylesheet" href="_preview.css"></head><body>
+<style>
+  .field{font:400 14px/20px var(--font-sans);padding:10px 12px;border-radius:10px;border:1px solid #D3DAE3;background:#fff;color:#0B1020;width:240px;outline:none}
+  .field:focus{border-color:#3A55F2;box-shadow:0 0 0 3px rgba(58,85,242,0.25)}
+  .label{font:600 12px/1 var(--font-sans);color:#384253;margin-bottom:6px;display:block}
+</style>
+<div class="card">
+  <div style="display:flex;gap:18px;align-items:flex-start">
+    <div>
+      <label class="label">Account ID</label>
+      <input class="field" placeholder="aws:123456789012">
+    </div>
+    <div>
+      <label class="label">Severity</label>
+      <select class="field"><option>All</option><option>Critical</option><option>High</option></select>
+    </div>
+    <div>
+      <label class="label">Focused</label>
+      <input class="field" value="PCI prod" style="border-color:#3A55F2;box-shadow:0 0 0 3px rgba(58,85,242,0.25)">
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;align-self:flex-end">
+      <label style="display:inline-flex;align-items:center;gap:8px;font:500 13px/1 var(--font-sans)"><span style="width:16px;height:16px;border-radius:4px;background:#3A55F2;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:11px">✓</span>Scoped roles</label>
+      <label style="display:inline-flex;align-items:center;gap:8px;font:500 13px/1 var(--font-sans);color:#545F71"><span style="width:16px;height:16px;border-radius:4px;background:#fff;border:1px solid #D3DAE3"></span>Wildcard IAM</label>
+    </div>
+  </div>
+</div>
+</body></html>
