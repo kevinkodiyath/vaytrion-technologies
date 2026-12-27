@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Close SSH Open to 0.0.0.0/0 Without a Lockout | Vaytrion</title>
+<meta name="description" content="Remove an open port 22 rule from an AWS security group without locking yourself out. Find what uses the group, move access, then test the right way." />
+<link rel="canonical" href="https://vaytrion.com/guides/close-ssh-security-group/" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Vaytrion" />
+<meta property="og:title" content="Close SSH Open to 0.0.0.0/0 Without a Lockout | Vaytrion" />
+<meta property="og:description" content="Remove an open port 22 rule from an AWS security group without locking yourself out. Find what uses the group, move access, then test the right way." />
+<meta property="og:url" content="https://vaytrion.com/guides/close-ssh-security-group/" />
+<meta property="og:image" content="https://vaytrion.com/assets/og-vaytrion.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="/assets/vaytrion-mark.svg" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "How to close SSH open to the internet without losing access", "description": "Remove an open port 22 rule from an AWS security group without locking yourself out. Find what uses the group, move access, then test the right way.", "url": "https://vaytrion.com/guides/close-ssh-security-group/", "mainEntityOfPage": "https://vaytrion.com/guides/close-ssh-security-group/", "image": "https://vaytrion.com/assets/og-vaytrion.png", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "author": {"@type": "Organization", "name": "Vaytrion", "url": "https://vaytrion.com/"}, "publisher": {"@id": "https://vaytrion.com/#org", "@type": "Organization", "name": "Vaytrion", "logo": {"@type": "ImageObject", "url": "https://vaytrion.com/assets/vaytrion-mark.png"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://vaytrion.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://vaytrion.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "How to close SSH open to the internet without losing access", "item": "https://vaytrion.com/guides/close-ssh-security-group/"}]}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
+<link rel="stylesheet" href="/colors_and_type.css" />
+<link rel="stylesheet" href="/guides.css" />
+</head>
+<body>
+<header class="g-nav"><div><a href="/">vaytrion</a><a class="opt" href="/#aegis">Aegis Graph</a><a href="/guides/">Guides</a><a class="cta-l opt" href="/#demo">Request a pilot</a></div></header>
+<main class="g">
+<p class="crumb"><a href="/">Home</a> / <a href="/guides/">Guides</a></p>
+<h1>How to close SSH open to the internet without losing access</h1>
+<p class="by">Published by Vaytrion on 27 December 2026</p>
+<p>To close SSH to the internet without locking yourself out, first list everything that uses the security group. Next, find out who connects on port 22 and give those people another way in. Only then remove the rule.</p>
+<p>Security Hub reports this under several controls. In the CIS AWS Foundations Benchmark they are EC2.13 in v1.2.0, and EC2.53 for IPv4 and EC2.54 for IPv6 in v3.0.0 and v5.0.0.</p>
+<h2>Step 1: read the whole rule</h2>
+<pre>aws ec2 describe-security-group-rules \
+  --filters Name=group-id,Values=sg-0123456789abcdef0</pre>
+<p>Check three things:</p>
+<ul>
+<li><strong>The port range.</strong> A rule for all traffic, or for ports 0 to 65535, includes SSH and also everything else. Removing it can take down a web service.</li>
+<li><strong>IPv6.</strong> <code>::/0</code> is a separate rule from <code>0.0.0.0/0</code>. Closing one leaves the other open.</li>
+<li><strong>Split ranges.</strong> <code>0.0.0.0/1</code> with <code>128.0.0.0/1</code> covers the whole internet without showing <code>0.0.0.0/0</code>.</li>
+</ul>
+<h2>Step 2: list what uses the group</h2>
+<p>Search the network interfaces in the same Region:</p>
+<pre>aws ec2 describe-network-interfaces \
+  --filters Name=group-id,Values=sg-0123456789abcdef0 \
+  --query "NetworkInterfaces[*].[NetworkInterfaceId,Description,PrivateIpAddress]"</pre>
+<p>An empty result doesn't prove the group is unused. <a href="https://repost.aws/knowledge-center/ec2-find-security-group-resources">AWS notes</a> that this method only finds services with a deployed network interface, and that it doesn't show groups referenced by other groups. Check those separately:</p>
+<pre>aws ec2 describe-security-groups \
+  --filters Name=ip-permission.group-id,Values=sg-0123456789abcdef0 \
+  --query "SecurityGroups[*].[GroupId,GroupName]"</pre>
+<p>Look at launch templates and infrastructure code as well. A group with nothing attached today may be used by the next instance that starts.</p>
+<h2>Step 3: find out who connects</h2>
+<p>If VPC Flow Logs are on, look for accepted traffic to port 22 and note the source addresses. This is a CloudWatch Logs Insights query for the default log format:</p>
+<pre>filter dstPort = 22 and action = "ACCEPT"
+| stats count(*) as records by srcAddr, dstAddr
+| sort records desc
+| limit 50</pre>
+<p>An open port 22 attracts constant scanning, so most sources will be strangers. "Accept" means the network let the packet through. It doesn't mean anyone logged in. Compare the sources with your office, VPN and build system addresses, then check the SSH login records on the instance itself.</p>
+<h2>Step 4: give people another way in</h2>
+<div class="tw"><table><thead><tr><th>Option</th><th>What it needs</th></tr></thead><tbody>
+<tr><td>AWS Systems Manager Session Manager</td><td>SSM Agent on the instance, an instance role, and a network route to Systems Manager. <a href="https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html">No inbound ports, bastion hosts or SSH keys</a></td></tr>
+<tr><td>A VPN or office address</td><td>A rule limited to that range, and an address that doesn't change</td></tr>
+<tr><td>A bastion host</td><td>A rule that allows SSH only from the bastion's security group</td></tr>
+</tbody></table></div>
+<p>Log in through the new route before you touch the old one. This is the step that prevents a lockout.</p>
+<h2>Step 5: remove the rule and test with a new connection</h2>
+<p>Keep the output from step 1, so you can put the rule back exactly. Then remove the one rule by its ID:</p>
+<pre>aws ec2 revoke-security-group-ingress \
+  --group-id sg-0123456789abcdef0 \
+  --security-group-rule-ids sgr-0123456789abcdef0</pre>
+<p>Don't trust a session that is still open. AWS says that <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html">tracked connections aren't interrupted straight away</a> when a rule changes, so your current SSH session may carry on while every new one fails. Open a new connection to test.</p>
+<p>If your groups are managed by infrastructure code, change the code too. Otherwise the next deployment opens the port again.</p>
+<h2>When to stop and ask</h2>
+<ul>
+<li>The rule covers more than SSH, and you don't know what uses the other ports.</li>
+<li>The group is attached to many resources or is referenced by other groups.</li>
+<li>Something you can't identify connects regularly from a fixed address.</li>
+</ul>
+<p>In each case, narrow the rule to known addresses first. That removes most of the exposure while you find the owner.</p>
+<div class="box"><h2>See this check run on your own account</h2>
+<p>Aegis Graph maps what depends on a resource, then says whether a fix can go ahead, needs a person or should be refused. Pilots last 30 days, start read-only, and change nothing without your approval.</p>
+<p><a href="/#demo">Request a pilot</a></p></div>
+</main>
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid" style="grid-template-columns:2fr 1fr 1fr">
+      <div class="footer-brand">
+        <div style="font:700 26px/1 var(--font-sans);letter-spacing:-0.03em;color:#fff">vaytrion</div>
+        <p>Vaytrion builds Aegis Graph, a controlled cloud remediation platform for AWS.</p>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-t">Guides</div>
+        <a href="/guides/blast-radius-aws-remediation/">Blast radius in AWS</a>
+        <a href="/guides/s3-block-public-access/">S3 Block Public Access</a>
+        <a href="/guides/close-ssh-security-group/">Closing open SSH access</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-t">Company</div>
+        <a href="https://www.linkedin.com/company/vaytrion">LinkedIn</a>
+        <a href="mailto:hello@vaytrion.com">Contact</a>
+        <a href="https://aegis.vaytrion.com/legal/privacy.html">Privacy</a>
+        <a href="https://aegis.vaytrion.com/legal/terms.html">Terms</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Vaytrion Technologies Private Limited</span>
+      <span>hello@vaytrion.com</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

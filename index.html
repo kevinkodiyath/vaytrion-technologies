@@ -3,7 +3,29 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Vaytrion — Security that thinks.</title>
+<title>Controlled Cloud Remediation for AWS | Vaytrion Aegis Graph</title>
+<meta name="description" content="Aegis Graph maps what depends on each AWS resource before a security fix is made, then decides whether to go ahead, ask a person or refuse. Run a 30-day pilot." />
+<link rel="canonical" href="https://vaytrion.com/" />
+<meta name="theme-color" content="#0B1020" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Vaytrion" />
+<meta property="og:title" content="Controlled Cloud Remediation for AWS | Vaytrion Aegis Graph" />
+<meta property="og:description" content="Aegis Graph maps what depends on each AWS resource before a security fix is made, then decides whether to go ahead, ask a person or refuse. Run a 30-day pilot." />
+<meta property="og:url" content="https://vaytrion.com/" />
+<meta property="og:image" content="https://vaytrion.com/assets/og-vaytrion.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Vaytrion Aegis Graph: controlled cloud remediation for AWS" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","@id":"https://vaytrion.com/#org","name":"Vaytrion","legalName":"Vaytrion Technologies Private Limited","url":"https://vaytrion.com/","logo":"https://vaytrion.com/assets/vaytrion-mark.png","email":"hello@vaytrion.com","foundingDate":"2026-01-26","sameAs":["https://www.linkedin.com/company/vaytrion"]},
+{"@type":"WebSite","@id":"https://vaytrion.com/#site","name":"Vaytrion","url":"https://vaytrion.com/","publisher":{"@id":"https://vaytrion.com/#org"}}
+]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" />
 <link rel="icon" href="assets/vaytrion-mark.svg" />
 <link rel="stylesheet" href="colors_and_type.css" />
 <style>
@@ -11,7 +33,7 @@
      VAYTRION.COM — single-file marketing site, Wiz-inspired.
      Sections: Nav · Hero · Trust bar · Why · Aegis Graph product ·
      How it works · Blast radius · Clouds · Safety · Compare ·
-     Testimonials · CTA · Footer.
+     CTA · Footer.
      ============================================================ */
   html { scroll-behavior: smooth; }
   body { background: var(--bg); color: var(--fg); }
@@ -483,6 +505,8 @@
     border-radius: 16px;
     text-align: center;
   }
+  @media (max-width: 640px) { .footer-grid { grid-template-columns: 1fr !important; } .tier { grid-template-columns: 70px 1fr; } .h1, .blast-h, .product-title { font-size: 34px; line-height: 40px; } .section, .story, .story.dark, .product, .cta, .quote-section { padding: 72px 0; } .hero-graph { display: none; } .hero-meta { flex-wrap: wrap; } .compare-table th, .compare-table td { padding: 12px; } .steps, .safety-grid { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .hg-pulse, .hg-flow { animation: none; } }
 </style>
 </head>
 <body>
@@ -490,13 +514,14 @@
 <!-- ======================== NAV ======================== -->
 <header class="nav">
   <div class="nav-inner">
-    <a href="#" style="display:inline-flex;align-items:center;text-decoration:none;font:700 22px/1 var(--font-sans);letter-spacing:-0.03em;color:var(--ink-900)">vaytrion</a>
+    <a href="/" aria-label="Vaytrion home" style="display:inline-flex;align-items:center;text-decoration:none;font:700 22px/1 var(--font-sans);letter-spacing:-0.03em;color:var(--ink-900)">vaytrion</a>
     <nav class="nav-links">
       <a class="nav-link" href="#aegis">Aegis Graph</a>
       <a class="nav-link" href="#compare">Why Aegis</a>
+      <a class="nav-link" href="/guides/">Guides</a>
     </nav>
     <div class="nav-spacer"></div>
-    <a class="nav-cta" href="#demo">Get a demo →</a>
+    <a class="nav-cta" href="#demo">Request a pilot →</a>
   </div>
 </header>
 
@@ -504,28 +529,28 @@
 <section class="hero">
   <div class="hero-inner">
     <div>
-      <span class="hero-eyebrow"><span class="dot"></span>Aegis Graph · v5.1 · now in private beta</span>
+      <span class="hero-eyebrow"><span class="dot"></span>Aegis Graph · controlled cloud remediation for AWS</span>
       <h1 class="hero-h1">
-        Security that <em>thinks</em>.<br/>
-        Not louder. Not reactive.
+        Security that <em>thinks</em><br/>
+        before it acts.
       </h1>
       <p class="hero-sub">
-        Your CNAPP finds misconfigurations by the thousand. Vaytrion closes the loop. Aegis Graph is a multi‑cloud remediation platform that maps blast radius, fixes what's safe to fix, and explains every decision in plain English.
+        Your scanner tells you what is wrong. It rarely tells you what the fix will break. Aegis Graph maps how your AWS resources depend on each other, then decides whether a fix can go ahead, needs a person or must be refused.
       </p>
       <div class="hero-ctas">
-        <a class="btn-primary" href="#demo">Get a demo <span>→</span></a>
+        <a class="btn-primary" href="#demo">Request a pilot <span>→</span></a>
         <a class="btn-ghost-light" href="#aegis">See Aegis Graph</a>
       </div>
       <div class="hero-meta">
-        <span>AWS · Azure · GCP</span>
+        <span>AWS today</span>
         <span>Agentless</span>
-        <span>Your VPC, your keys</span>
+        <span>Every fix needs your approval</span>
       </div>
     </div>
 
     <!-- Hero graph visualization -->
     <div class="hero-graph">
-      <svg class="hg-svg" viewBox="0 0 560 520" fill="none">
+      <svg class="hg-svg" aria-hidden="true" viewBox="0 0 560 520" fill="none">
         <defs>
           <linearGradient id="hgEdge" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0" stop-color="#3A55F2"/>
@@ -573,39 +598,23 @@
       </svg>
 
       <div class="hg-card tl">
-        <div class="hg-t">Finding</div>
+        <div class="hg-t">Finding · example</div>
         <div style="font:600 13px/1.2 var(--font-sans);margin-bottom:6px">Public S3 bucket · acme‑prod</div>
         <span class="chip chip-warn">Blast radius · 2 nodes</span>
       </div>
       <div class="hg-card tr">
         <div class="hg-t">Decision</div>
-        <div style="font:600 13px/1.2 var(--font-sans);margin-bottom:6px">Auto‑fix · confidence 94</div>
-        <span class="chip chip-ok">Safe · rolling back OK</span>
+        <div style="font:600 13px/1.2 var(--font-sans);margin-bottom:6px">Needs approval</div>
+        <span class="chip chip-ok">Can be rolled back</span>
       </div>
       <div class="hg-card bl">
         <div class="hg-t">Audit</div>
         <div style="font:500 12px/18px var(--font-mono);color:rgba(255,255,255,.8)">02:11:04 UTC · put-public-access-block</div>
       </div>
       <div class="hg-card br">
-        <div class="hg-t">Blocked · PCI prod</div>
-        <span class="chip chip-bad">Manual only · 14 nodes</span>
+        <div class="hg-t">Refused · production</div>
+        <span class="chip chip-bad">Blast radius · 14 nodes</span>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- ======================== TRUST ======================== -->
-<section class="trust">
-  <div class="trust-inner">
-    <div class="trust-label">Works with the tools you already have</div>
-    <div class="trust-logos">
-      <img src="assets/aws.png" alt="AWS" />
-      <img src="assets/azure.png" alt="Azure" />
-      <img src="assets/gcp.png" alt="GCP" />
-      <span class="trust-wordmark">Native CSPM</span>
-      <span class="trust-wordmark">SIEM</span>
-      <span class="trust-wordmark">SOAR</span>
-      <span class="trust-wordmark">Ticketing</span>
     </div>
   </div>
 </section>
@@ -616,10 +625,10 @@
     <div class="eyebrow">Our story</div>
     <h2 class="story-headline">We started Vaytrion because <em>finding problems</em> isn't the same as fixing them.</h2>
     <div class="story-body">
-      <p>Every cloud security tool we'd ever touched treated detection as the finish line. Scanners grew smarter each year. Dashboards got prettier. Finding counts went up and to the right.</p>
-      <p>But the backlogs grew with them. Critical findings aged for weeks. Security engineers became ticket dispatchers. The same misconfigurations kept showing up across the same accounts.</p>
-      <p>The industry had quietly accepted a broken contract: <strong>the vendor alerts, the customer fixes.</strong> For a mid‑market team with three security engineers and forty‑one AWS accounts, that math doesn't work.</p>
-      <p>Vaytrion exists to flip it. Detection is table stakes. <strong>Remediation is the product.</strong> That's the whole company.</p>
+      <p>Cloud security has become very good at detection. Scanners improve every year, and the list of findings grows with them.</p>
+      <p>The backlog doesn't shrink at the same speed. A public bucket may be serving customer downloads. A wide security group may be the only route a scheduled job has to its database. So the finding waits.</p>
+      <p>Security teams aren't short on findings. <strong>They're short on confidence that a fix won't take something down.</strong></p>
+      <p>Vaytrion exists to give them that confidence. We build software that understands what it is about to change before it changes anything.</p>
     </div>
   </div>
 </section>
@@ -630,10 +639,10 @@
     <div class="eyebrow">The Aegis principle</div>
     <h2 class="story-headline">Before we touch anything, <em>we map everything.</em></h2>
     <div class="story-body">
-      <p>A safe fix in a dev VPC is a production outage in a PCI account. You can't tell the difference from a finding alone — only from context. So Aegis starts where every other tool stops: <strong>it builds a graph.</strong></p>
-      <p>Every resource is a node. Every dependency — IAM role, security group, subnet, KMS key — is an edge. Edge weights aren't static; they reflect blast radius in the real world.</p>
-      <p>Only then does Aegis decide. Low blast radius, high confidence? <strong>Auto‑fix.</strong> Medium? Approval. High? A circuit breaker engages and a human reviews.</p>
-      <p>Autonomous doesn't mean unsupervised. It means <strong>deciding with full context</strong> — the same way a senior engineer would, at the speed software actually runs.</p>
+      <p>The same fix can be harmless in a test account and an outage in production. A finding on its own can't tell you which. So Aegis starts with context: <strong>it builds a graph.</strong></p>
+      <p>Every resource is a node. The links between them cover network placement, permissions, encryption and logging.</p>
+      <p>Only then does Aegis decide. A fixed set of rules says <strong>go ahead, ask or refuse</strong>, and the strictest answer wins. No AI model sits inside that decision.</p>
+      <p>Missing knowledge never counts as permission. Today <strong>every automated fix also needs a person's approval</strong>, whatever its blast radius.</p>
     </div>
     <div class="principle">"Map before we touch" isn't a feature. It's the rule the whole system is built around.</div>
   </div>
@@ -644,26 +653,20 @@
   <div class="section-inner">
     <div class="section-head">
       <div class="eyebrow">The problem</div>
-      <h2 class="h1">Detection is not remediation. <em>We close the loop.</em></h2>
-      <p class="lead">Your CNAPP detects 4,857 misconfigurations. Your team fixes them one by one. That's not a security program — that's a backlog.</p>
+      <h2 class="h1">Known issues stay open <em>because fixes carry risk.</em></h2>
+      <p class="lead">The worry about breaking production is reasonable. A 2026 Cloud Security Alliance survey of 515 IT and security professionals shows why.</p>
     </div>
-    <div class="problem-grid">
+    <div class="problem-grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
       <div class="problem-card">
-        <div class="problem-num">72%</div>
-        <div class="problem-label">of critical findings still open after 30 days</div>
-        <div class="problem-sub">Detection scales. Human remediation doesn't.</div>
+        <div class="problem-num">65%</div>
+        <div class="problem-label">had a business‑critical outage in the past year tied to a misconfigured security policy</div>
       </div>
       <div class="problem-card">
-        <div class="problem-num">287</div>
-        <div class="problem-label">hours / month spent on manual remediation</div>
-        <div class="problem-sub">That's 1.6 FTEs just clicking dashboards.</div>
-      </div>
-      <div class="problem-card">
-        <div class="problem-num">$0</div>
-        <div class="problem-label">revenue generated by detection‑only tooling</div>
-        <div class="problem-sub">Findings don't fix themselves. Aegis does.</div>
+        <div class="problem-num">38%</div>
+        <div class="problem-label">said remediation typically takes four days or longer</div>
       </div>
     </div>
+    <p style="font:400 14px/22px var(--font-sans);color:var(--ink-500);margin:20px 0 0">Source: <a href="https://virtualizationreview.com/articles/2026/08/18/cloud-policy-misconfigurations-are-hitting-production-csa-survey-finds.aspx" style="color:var(--brand-600)">CSA survey, reported August 2026</a>. The survey was commissioned by AlgoSec, a security vendor.</p>
   </div>
 </section>
 
@@ -675,7 +678,7 @@
         <div class="eyebrow dark">Introducing</div>
         <h2 class="product-title">Aegis <em>Graph</em></h2>
       </div>
-      <p class="product-tagline">Four steps. Fully autonomous. Zero vendor lock‑in. Runs entirely inside your cloud account.</p>
+      <p class="product-tagline">A controlled cloud remediation platform for AWS. It works from outside your account through roles you create and can delete.</p>
     </div>
 
     <div class="steps">
@@ -684,32 +687,32 @@
         <div class="step-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
         </div>
-        <div class="step-title">Native scanner</div>
-        <div class="step-desc">Direct AWS, Azure, GCP API polling. No agents, no SDKs, no third‑party dependency.</div>
+        <div class="step-title">Agentless scan</div>
+        <div class="step-desc">Reads your AWS configuration through a read‑only role. 681 compliance checks across 20 framework views.</div>
       </div>
       <div class="step">
         <div class="step-num">02 · ANALYZE</div>
         <div class="step-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="5" r="3"/><path d="M18 8a5 5 0 0 0-5 5v1M6 9v6"/></svg>
         </div>
-        <div class="step-title">Graph engine</div>
-        <div class="step-desc">Map every relationship. Compute blast radius before anything is touched.</div>
+        <div class="step-title">Dependency graph</div>
+        <div class="step-desc">Maps how resources connect, then counts what a fix could affect before anything changes.</div>
       </div>
       <div class="step">
         <div class="step-num">03 · REMEDIATE</div>
         <div class="step-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
         </div>
-        <div class="step-title">Safe, autonomous fixes</div>
-        <div class="step-desc">Pre‑checks, rollback snapshots, and a global kill switch. Always reversible.</div>
+        <div class="step-title">Approved fixes</div>
+        <div class="step-desc">Previews the exact AWS calls, waits for your approval, applies the change and reads AWS again to confirm it.</div>
       </div>
       <div class="step">
         <div class="step-num">04 · EXPLAIN</div>
         <div class="step-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
         </div>
-        <div class="step-title">Plain‑English audit</div>
-        <div class="step-desc">Every decision explained with verifiable citations. CISO‑ready, by default.</div>
+        <div class="step-title">Recorded decisions</div>
+        <div class="step-desc">Every decision is logged with its reason, and evidence exports are signed so an auditor can verify them.</div>
       </div>
     </div>
   </div>
@@ -721,36 +724,36 @@
     <div class="blast">
       <div>
         <div class="eyebrow">Core differentiator</div>
-        <h3 class="blast-h">We <em style="font-family:var(--font-display);font-weight:400;font-style:italic;color:var(--accent-600)">map</em> before we touch.</h3>
-        <p class="blast-p">Every resource is a node. Every dependency is an edge. Before Aegis fixes a misconfiguration, it traverses the graph and computes blast radius — exactly how many resources would be affected. That number determines what happens next.</p>
+        <h2 class="blast-h">We <em style="font-family:var(--font-display);font-weight:400;font-style:italic;color:var(--accent-600)">map</em> before we touch.</h2>
+        <p class="blast-p">Every resource is a node. Every dependency is an edge. Before a fix, Aegis counts the resources connected to the target within two hops, ignoring weak links. That count is the blast radius, and it limits what can happen next.</p>
         <p style="font:500 14px/22px var(--font-sans);color:var(--ink-700);background:var(--ink-25);border-left:3px solid var(--brand-500);padding:14px 18px;border-radius:0 10px 10px 0;margin:0">
-          Edge weights are computed dynamically. A subnet in dev VPC gets a different weight than a PCI prod VPC. <strong style="color:var(--ink-900)">Three affected PCI‑prod nodes can exceed the effective risk of six dev nodes.</strong>
+          Blast radius is one check of several. A fix is also refused when the graph is out of date, and it always needs a person when the resource is tagged as production or sensitive. <a href="/guides/blast-radius-aws-remediation/" style="color:var(--brand-600)">How to work out blast radius yourself</a>
         </p>
       </div>
       <div class="tiers">
         <div class="tier">
           <div class="tier-range" style="color:var(--green-500)">0–3</div>
           <div>
-            <div class="tier-title">Auto‑Fix</div>
-            <div class="tier-sub">Low blast radius, confidence ≥ 90. Fix executes autonomously.</div>
+            <div class="tier-title">Small</div>
+            <div class="tier-sub">The fix can be approved if every other check passes.</div>
           </div>
-          <span class="tier-pill ok">Autonomous</span>
+          <span class="tier-pill ok">Approve</span>
         </div>
         <div class="tier">
           <div class="tier-range" style="color:var(--amber-500)">4–10</div>
           <div>
-            <div class="tier-title">Conditional</div>
-            <div class="tier-sub">Auto for dev. Manual approval for production.</div>
+            <div class="tier-title">Medium</div>
+            <div class="tier-sub">The approver must accept the listed concerns.</div>
           </div>
-          <span class="tier-pill warn">Approval</span>
+          <span class="tier-pill warn">Ask</span>
         </div>
         <div class="tier">
           <div class="tier-range" style="color:var(--red-500)">11+</div>
           <div>
-            <div class="tier-title">Manual only</div>
-            <div class="tier-sub">High blast radius. Circuit breaker engages. Human review required.</div>
+            <div class="tier-title">Large</div>
+            <div class="tier-sub">Aegis won't make the change. A person plans it by hand.</div>
           </div>
-          <span class="tier-pill bad">Halt</span>
+          <span class="tier-pill bad">Refuse</span>
         </div>
       </div>
     </div>
@@ -762,29 +765,29 @@
   <div class="section-inner">
     <div class="section-head">
       <div class="eyebrow">Cloud coverage</div>
-      <h2 class="h1">One scanner. <em>Every major cloud.</em></h2>
-      <p class="lead">No agents, no sidecars, no third‑party SDKs. Just API calls against your own accounts. Full scan of 500 resources costs under <strong style="color:var(--ink-900)">$0.10</strong>.</p>
+      <h2 class="h1">AWS today. <em>More clouds planned.</em></h2>
+      <p class="lead">Aegis Graph supports AWS now. Azure and Google Cloud are on the roadmap and are not available yet.</p>
     </div>
     <div class="cloud-grid">
       <div class="cloud-card">
-        <img src="assets/aws.png" alt="AWS" />
+        <img src="assets/aws.png" alt="Amazon Web Services logo" loading="lazy" />
         <div class="cloud-title">Amazon Web Services</div>
         <div class="cloud-list">
-          <span>S3</span><span>EC2</span><span>IAM</span><span>RDS</span><span>EBS</span><span>Security Hub</span><span>GuardDuty</span><span>CloudTrail</span><span>KMS</span><span>VPC</span>
+          <span>S3</span><span>EC2</span><span>IAM</span><span>RDS</span><span>EBS</span><span>CloudTrail</span><span>KMS</span><span>VPC</span>
         </div>
       </div>
       <div class="cloud-card">
-        <img src="assets/azure.png" alt="Azure" />
+        <img src="assets/azure.png" alt="Microsoft Azure logo" loading="lazy" />
         <div class="cloud-title">Microsoft Azure</div>
         <div class="cloud-list">
-          <span>Blob Storage</span><span>VMs</span><span>Active Directory</span><span>Defender</span><span>Key Vault</span><span>NSGs</span><span>VNets</span>
+          Planned
         </div>
       </div>
       <div class="cloud-card">
-        <img src="assets/gcp.png" alt="GCP" />
+        <img src="assets/gcp.png" alt="Google Cloud logo" loading="lazy" />
         <div class="cloud-title">Google Cloud</div>
         <div class="cloud-list">
-          <span>Cloud Storage</span><span>GCE</span><span>IAM</span><span>Security Command Center</span><span>Cloud KMS</span><span>VPC</span>
+          Planned
         </div>
       </div>
     </div>
@@ -795,35 +798,35 @@
 <section class="section" style="background: var(--ink-0)">
   <div class="section-inner">
     <div class="section-head">
-      <div class="eyebrow">Safety by design</div>
+      <div class="eyebrow">Control by design</div>
       <h2 class="h1">Five layers between a finding <em>and a production change.</em></h2>
-      <p class="lead">Autonomous is not the same as unsupervised. Every fix passes through a gauntlet of deterministic checks. Nothing reaches production on an AI's say‑so alone.</p>
+      <p class="lead">Every fix passes the same deterministic checks. Nothing changes in your account without an approval from your own administrator.</p>
     </div>
     <div class="safety-grid">
       <div class="safety-card">
         <div class="safety-num">01</div>
-        <div class="safety-t">Blast‑radius gating</div>
-        <div class="safety-d">No fix executes without computing how many resources would be affected.</div>
+        <div class="safety-t">Blast‑radius gate</div>
+        <div class="safety-d">No fix runs until Aegis has counted what it could affect.</div>
       </div>
       <div class="safety-card">
         <div class="safety-num">02</div>
-        <div class="safety-t">Global kill switch</div>
-        <div class="safety-d">One‑click HALT stops all remediation across all clouds. No partial states.</div>
+        <div class="safety-t">Kill switch</div>
+        <div class="safety-d">Your administrator can stop all Aegis calls into your AWS accounts at any time.</div>
       </div>
       <div class="safety-card">
         <div class="safety-num">03</div>
         <div class="safety-t">Role separation</div>
-        <div class="safety-d">Scanner: read‑only. Remediator: scoped write. SLM: zero credentials.</div>
+        <div class="safety-d">Scanning uses a read‑only role. Fixes use a second role that exists only if you turn it on.</div>
       </div>
       <div class="safety-card">
         <div class="safety-num">04</div>
-        <div class="safety-t">Pre‑check + rollback</div>
-        <div class="safety-d">Pre‑validation and configuration snapshots. Reversible by design.</div>
+        <div class="safety-t">Recheck and rollback</div>
+        <div class="safety-d">Aegis rereads the resource before a change. Three of the four automated fixes can be rolled back.</div>
       </div>
       <div class="safety-card">
         <div class="safety-num">05</div>
         <div class="safety-t">Audit trail</div>
-        <div class="safety-d">Every decision logged: what, why, who approved, confidence, citations.</div>
+        <div class="safety-d">Every decision is logged: what, why and who approved it.</div>
       </div>
     </div>
   </div>
@@ -834,27 +837,23 @@
   <div class="section-inner">
     <div class="section-head">
       <div class="eyebrow">Comparison</div>
-      <h2 class="h1">What they detect, <em>we fix.</em></h2>
-      <p class="lead">Aegis plugs into your existing CSPM / CNAPP as an enrichment source — or runs standalone. Either way, your team stops clicking and starts shipping.</p>
+      <h2 class="h1">Severity tells you how bad. <em>Aegis tells you what a fix will touch.</em></h2>
+      <p class="lead">A severity score and a remediation decision answer different questions. You need both.</p>
     </div>
     <table class="compare-table">
       <thead>
         <tr>
-          <th style="width: 38%">Capability</th>
-          <th>Typical CSPM / CNAPP</th>
+          <th style="width: 38%">Question</th>
+          <th>A severity score</th>
           <th class="us">Aegis Graph</th>
         </tr>
       </thead>
       <tbody>
-        <tr><td class="compare-feat">Detect misconfigurations</td><td class="compare-yes">Yes</td><td class="us compare-yes">Yes</td></tr>
-        <tr><td class="compare-feat">Multi‑cloud native scanning</td><td class="compare-yes">Yes</td><td class="us compare-yes">Yes</td></tr>
-        <tr><td class="compare-feat">Autonomous remediation</td><td class="compare-no">No</td><td class="us compare-yes">Yes</td></tr>
-        <tr><td class="compare-feat">Graph‑based blast radius</td><td class="compare-no">No</td><td class="us compare-yes">Yes</td></tr>
-        <tr><td class="compare-feat">Context‑weighted risk scoring</td><td class="compare-no">No</td><td class="us compare-yes">Yes</td></tr>
-        <tr><td class="compare-feat">AI explains every decision</td><td class="compare-no">No</td><td class="us compare-yes">Yes</td></tr>
-        <tr><td class="compare-feat">AI stays inside your VPC</td><td class="compare-no">No</td><td class="us compare-yes">Yes</td></tr>
-        <tr><td class="compare-feat">Zero vendor lock‑in</td><td class="compare-no">—</td><td class="us compare-yes">Yes</td></tr>
-        <tr><td class="compare-feat">Mid‑market cost</td><td style="color:var(--ink-500)">$30K–$100K+/yr</td><td class="us" style="font-weight:700;color:var(--brand-600)">Fraction</td></tr>
+        <tr><td class="compare-feat">How serious is the issue?</td><td>Answers this</td><td class="us">Shows severity, attack paths and compliance views</td></tr>
+        <tr><td class="compare-feat">What depends on this resource?</td><td>Not covered</td><td class="us">Maps it in a dependency graph</td></tr>
+        <tr><td class="compare-feat">Can this fix go ahead?</td><td>Not covered</td><td class="us">Go ahead, ask or refuse, with the reason</td></tr>
+        <tr><td class="compare-feat">What exactly will change?</td><td>Not covered</td><td class="us">Preview of the AWS calls before approval</td></tr>
+        <tr><td class="compare-feat">Did the fix work?</td><td>Known at the next scan</td><td class="us">Checked against AWS straight after the change</td></tr>
       </tbody>
     </table>
   </div>
@@ -863,25 +862,25 @@
 <!-- ======================== QUOTE ======================== -->
 <section class="quote-section">
   <div class="quote">
-    <p class="quote-text">We ship the model weights. You own the inference. Your data never leaves your account — not even to us.</p>
-    <div class="quote-byline">Vaytrion · Data‑privacy commitment</div>
+    <p class="quote-text">Aegis changes nothing without an approval from your own administrator.</p>
+    <div class="quote-byline">How every pilot works</div>
   </div>
 </section>
 
 <!-- ======================== CTA ======================== -->
 <section class="cta" id="demo">
   <div class="cta-inner">
-    <h2 class="cta-h">Detect. Analyze.<br/>Remediate. Explain.</h2>
-    <p class="cta-p">Your cloud security remediation should never depend on a single vendor's alert pipeline. See Aegis Graph in your own environment in under two hours.</p>
+    <h2 class="cta-h">See what a fix would touch, before you make it.</h2>
+    <p class="cta-p">Run a 30‑day pilot on your own AWS account. It starts read‑only. You compare our decisions with your own, then turn on supervised fixes when you are ready.</p>
     <form id="demo-form" class="demo-form" action="https://formspree.io/f/mgornwbl" method="POST" onsubmit="return submitDemo(event)">
-      <input type="email" name="email" placeholder="you@company.com" required autocomplete="email" />
-      <input type="hidden" name="_subject" value="New Vaytrion demo request" />
-      <button type="submit" class="btn-primary"><span class="btn-label">Get a demo</span><span class="btn-arrow">→</span></button>
+      <input type="email" name="email" placeholder="you@company.com" aria-label="Work email" required autocomplete="email" />
+      <input type="hidden" name="_subject" value="New Vaytrion pilot request" />
+      <button type="submit" class="btn-primary"><span class="btn-label">Request a pilot</span><span class="btn-arrow">→</span></button>
     </form>
-    <div class="demo-meta">30‑minute setup. SOC 2 Type II. Runs in your cloud.</div>
+    <div class="demo-meta">About 15 minutes to connect with a CloudFormation template.</div>
     <div id="demo-success" class="demo-success" hidden>
-      <div style="font:600 20px/1.4 var(--font-sans);color:#fff;margin-bottom:6px">Thanks — we'll be in touch within one business day.</div>
-      <div style="font:400 14px/1.5 var(--font-sans);color:rgba(255,255,255,0.6)">Confirmation sent to <span id="demo-success-email" style="color:#fff;font-weight:500"></span></div>
+      <div style="font:600 20px/1.4 var(--font-sans);color:#fff;margin-bottom:6px">Thanks. We've got your request.</div>
+      <div style="font:400 14px/1.5 var(--font-sans);color:rgba(255,255,255,0.6)">We will reply to <span id="demo-success-email" style="color:#fff;font-weight:500"></span></div>
     </div>
   </div>
 </section>
@@ -889,43 +888,28 @@
 <!-- ======================== FOOTER ======================== -->
 <footer class="footer">
   <div class="footer-inner">
-    <div class="footer-grid">
+    <div class="footer-grid" style="grid-template-columns:2fr 1fr 1fr">
       <div class="footer-brand">
         <div style="font:700 26px/1 var(--font-sans);letter-spacing:-0.03em;color:#fff">vaytrion</div>
-        <p>Cloud security that thinks. Multi‑cloud native. Autonomous by design. Vaytrion builds Aegis Graph.</p>
+        <p>Vaytrion builds Aegis Graph, a controlled cloud remediation platform for AWS.</p>
       </div>
       <div class="footer-col">
-        <div class="footer-col-t">Product</div>
-        <a href="#">Aegis Graph</a>
-        <a href="#">Scanner</a>
-        <a href="#">Remediation</a>
-        <a href="#">Audit trail</a>
-      </div>
-      <div class="footer-col">
-        <div class="footer-col-t">Platform</div>
-        <a href="#">AWS</a>
-        <a href="#">Azure</a>
-        <a href="#">GCP</a>
-        <a href="#">Integrations</a>
-      </div>
-      <div class="footer-col">
-        <div class="footer-col-t">Resources</div>
-        <a href="#">Docs</a>
-        <a href="#">Changelog</a>
-        <a href="#">Security</a>
-        <a href="#">Status</a>
+        <div class="footer-col-t">Guides</div>
+        <a href="/guides/blast-radius-aws-remediation/">Blast radius in AWS</a>
+        <a href="/guides/s3-block-public-access/">S3 Block Public Access</a>
+        <a href="/guides/close-ssh-security-group/">Closing open SSH access</a>
       </div>
       <div class="footer-col">
         <div class="footer-col-t">Company</div>
-        <a href="#">About</a>
-        <a href="#">Customers</a>
-        <a href="#">Careers</a>
-        <a href="#">Contact</a>
+        <a href="https://www.linkedin.com/company/vaytrion">LinkedIn</a>
+        <a href="mailto:hello@vaytrion.com">Contact</a>
+        <a href="https://aegis.vaytrion.com/legal/privacy.html">Privacy</a>
+        <a href="https://aegis.vaytrion.com/legal/terms.html">Terms</a>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 Vaytrion Technologies, Inc.</span>
-      <span>kevin.k@vaytrion.com</span>
+      <span>© 2026 Vaytrion Technologies Private Limited</span>
+      <span>hello@vaytrion.com</span>
     </div>
   </div>
 </footer>
@@ -959,7 +943,7 @@
     } catch (err) {
       btn.disabled = false;
       btnLabel.textContent = originalLabel;
-      alert('Something went wrong. Please email kevin.k@vaytrion.com directly.');
+      alert('Something went wrong. Please email hello@vaytrion.com directly.');
     }
     return false;
   }

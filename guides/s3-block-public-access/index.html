@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>S3 Block Public Access Without Breaking Your App | Vaytrion</title>
+<meta name="description" content="Turn on S3 Block Public Access without an outage. What each of the four settings cuts off, how to find who uses the bucket, and how to undo the change." />
+<link rel="canonical" href="https://vaytrion.com/guides/s3-block-public-access/" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Vaytrion" />
+<meta property="og:title" content="S3 Block Public Access Without Breaking Your App | Vaytrion" />
+<meta property="og:description" content="Turn on S3 Block Public Access without an outage. What each of the four settings cuts off, how to find who uses the bucket, and how to undo the change." />
+<meta property="og:url" content="https://vaytrion.com/guides/s3-block-public-access/" />
+<meta property="og:image" content="https://vaytrion.com/assets/og-vaytrion.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="/assets/vaytrion-mark.svg" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "How to turn on S3 Block Public Access without breaking an application", "description": "Turn on S3 Block Public Access without an outage. What each of the four settings cuts off, how to find who uses the bucket, and how to undo the change.", "url": "https://vaytrion.com/guides/s3-block-public-access/", "mainEntityOfPage": "https://vaytrion.com/guides/s3-block-public-access/", "image": "https://vaytrion.com/assets/og-vaytrion.png", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "author": {"@type": "Organization", "name": "Vaytrion", "url": "https://vaytrion.com/"}, "publisher": {"@id": "https://vaytrion.com/#org", "@type": "Organization", "name": "Vaytrion", "logo": {"@type": "ImageObject", "url": "https://vaytrion.com/assets/vaytrion-mark.png"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://vaytrion.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://vaytrion.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "How to turn on S3 Block Public Access without breaking an application", "item": "https://vaytrion.com/guides/s3-block-public-access/"}]}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
+<link rel="stylesheet" href="/colors_and_type.css" />
+<link rel="stylesheet" href="/guides.css" />
+</head>
+<body>
+<header class="g-nav"><div><a href="/">vaytrion</a><a class="opt" href="/#aegis">Aegis Graph</a><a href="/guides/">Guides</a><a class="cta-l opt" href="/#demo">Request a pilot</a></div></header>
+<main class="g">
+<p class="crumb"><a href="/">Home</a> / <a href="/guides/">Guides</a></p>
+<h1>How to turn on S3 Block Public Access without breaking an application</h1>
+<p class="by">Published by Vaytrion on 27 December 2026</p>
+<p>To turn on S3 Block Public Access without an outage, first find out whether anyone is using the public access. Check why the bucket is public, look for anonymous requests in the logs, move real users to another route, then make the change and watch for errors.</p>
+<p>Security Hub reports this as control S3.8 for a bucket and S3.1 for the account. The fix is one API call. The work is in knowing what that call will cut off.</p>
+<h2>What the four settings do</h2>
+<div class="tw"><table><thead><tr><th>Setting</th><th>What it does</th><th>Can it break current access?</th></tr></thead><tbody>
+<tr><td><code>BlockPublicAcls</code></td><td>Rejects new public ACLs, and uploads that include one</td><td>Yes, for a job that uploads with a public ACL</td></tr>
+<tr><td><code>IgnorePublicAcls</code></td><td>Ignores public ACLs that already exist</td><td>Yes, for readers who rely on an ACL</td></tr>
+<tr><td><code>BlockPublicPolicy</code></td><td>Rejects a new bucket policy that allows public access</td><td>Not for readers, but a deployment that sets such a policy will fail</td></tr>
+<tr><td><code>RestrictPublicBuckets</code></td><td>Limits a bucket with a public policy to AWS services and authorised users in the owner's account</td><td>Yes, for anonymous readers and other accounts</td></tr>
+</tbody></table></div>
+<p>None of these settings deletes your existing policies or ACLs. S3 applies the strictest combination of the organisation, account, bucket and access point settings. That means an account-level change can affect buckets you weren't looking at. AWS documents this in <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html">Blocking public access to your S3 storage</a>.</p>
+<h2>Step 1: find out why the bucket is public</h2>
+<pre>aws s3api get-bucket-policy-status --bucket my-bucket
+aws s3api get-bucket-policy --bucket my-bucket
+aws s3api get-bucket-acl --bucket my-bucket
+aws s3api get-bucket-website --bucket my-bucket
+aws s3api get-public-access-block --bucket my-bucket</pre>
+<p>An error saying that no policy, website or public access block configuration exists is a normal answer here. A website configuration is a strong sign that the bucket is public on purpose.</p>
+<h2>Step 2: find out who uses it</h2>
+<p>Configuration shows who could read the bucket. Logs show who does.</p>
+<ul>
+<li><strong>Server access logs.</strong> The requester field is <code>-</code> for <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/LogFormat.html">unauthenticated requests</a>. AWS delivers these logs on a best-effort basis, usually within a few hours, so a quiet log is good evidence but not proof.</li>
+<li><strong>CloudTrail data events.</strong> AWS recommends these over access logs for identifying requests. They aren't on by default and they cost extra.</li>
+<li><strong>IAM Access Analyzer for S3.</strong> It lists public and cross-account buckets, and whether a policy, ACL or access point is the cause. You need an account-level analyzer in each Region.</li>
+</ul>
+<p>If logging was off, turn it on and wait. Cover at least one full cycle of whatever might use the bucket. A monthly report needs a month.</p>
+<h2>Step 3: look for the uses that logs miss</h2>
+<ul>
+<li>A CloudFront distribution that uses the S3 website endpoint, or that has no origin access control, reaches the bucket as an anonymous reader.</li>
+<li>Another AWS account may read the bucket through a policy that S3 counts as public.</li>
+<li>A build pipeline may upload files with <code>--acl public-read</code>. Those uploads start to fail.</li>
+<li>Infrastructure code may set the public policy again on the next deployment.</li>
+</ul>
+<p>This lists distributions that have the bucket as an origin:</p>
+<pre>aws cloudfront list-distributions --query \
+  "DistributionList.Items[?Origins.Items[?contains(DomainName, 'my-bucket')]].[Id,DomainName]"</pre>
+<h2>Step 4: decide</h2>
+<div class="tw"><table><thead><tr><th>What you found</th><th>What to do</th></tr></thead><tbody>
+<tr><td>No anonymous or cross-account use over a full cycle</td><td>Turn on all four settings</td></tr>
+<tr><td>A website or public downloads</td><td>Put CloudFront with origin access control in front, move traffic, then block the bucket</td></tr>
+<tr><td>A partner account</td><td>Name that account in the policy, so the policy is no longer public</td></tr>
+<tr><td>You can't tell</td><td>Ask the owner, and don't make the change yet</td></tr>
+</tbody></table></div>
+<h2>Step 5: make the change so you can undo it</h2>
+<p>Save the current settings first. If the command returns an error because no configuration exists, write that down, since it's the state you would return to.</p>
+<pre>aws s3api get-public-access-block --bucket my-bucket &gt; before.json
+
+aws s3api put-public-access-block --bucket my-bucket \
+  --public-access-block-configuration \
+  BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true</pre>
+<p>Test the application straight away, then watch for 403 errors through the next full cycle. Undoing the change makes the bucket public again, so treat an undo as short-term relief while you move the reader you missed.</p>
+<h2>Bucket first, account later</h2>
+<p>The account-level setting is the better end state, because it covers new buckets too. Get there one bucket at a time. Once every public bucket has been dealt with, the account-level change should affect nobody.</p>
+<div class="box"><h2>See this check run on your own account</h2>
+<p>Aegis Graph maps what depends on a resource, then says whether a fix can go ahead, needs a person or should be refused. Pilots last 30 days, start read-only, and change nothing without your approval.</p>
+<p><a href="/#demo">Request a pilot</a></p></div>
+</main>
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid" style="grid-template-columns:2fr 1fr 1fr">
+      <div class="footer-brand">
+        <div style="font:700 26px/1 var(--font-sans);letter-spacing:-0.03em;color:#fff">vaytrion</div>
+        <p>Vaytrion builds Aegis Graph, a controlled cloud remediation platform for AWS.</p>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-t">Guides</div>
+        <a href="/guides/blast-radius-aws-remediation/">Blast radius in AWS</a>
+        <a href="/guides/s3-block-public-access/">S3 Block Public Access</a>
+        <a href="/guides/close-ssh-security-group/">Closing open SSH access</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-t">Company</div>
+        <a href="https://www.linkedin.com/company/vaytrion">LinkedIn</a>
+        <a href="mailto:hello@vaytrion.com">Contact</a>
+        <a href="https://aegis.vaytrion.com/legal/privacy.html">Privacy</a>
+        <a href="https://aegis.vaytrion.com/legal/terms.html">Terms</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Vaytrion Technologies Private Limited</span>
+      <span>hello@vaytrion.com</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
