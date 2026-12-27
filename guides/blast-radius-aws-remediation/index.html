@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Blast Radius in AWS: Check What a Security Fix Will Break</title>
+<meta name="description" content="How to work out the blast radius of a security fix in AWS: what counts as a dependency, how to trace it by hand, and when to go ahead, ask or stop." />
+<link rel="canonical" href="https://vaytrion.com/guides/blast-radius-aws-remediation/" />
+<meta name="theme-color" content="#080E22" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Vaytrion" />
+<meta property="og:title" content="Blast Radius in AWS: Check What a Security Fix Will Break" />
+<meta property="og:description" content="How to work out the blast radius of a security fix in AWS: what counts as a dependency, how to trace it by hand, and when to go ahead, ask or stop." />
+<meta property="og:url" content="https://vaytrion.com/guides/blast-radius-aws-remediation/" />
+<meta property="og:image" content="https://vaytrion.com/assets/og-vaytrion.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="/favicon.ico" />
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Blast radius in AWS: how to check what a security fix will break","description":"How to work out the blast radius of a security fix in AWS: what counts as a dependency, how to trace it by hand, and when to go ahead, ask or stop.","url":"https://vaytrion.com/guides/blast-radius-aws-remediation/","mainEntityOfPage":"https://vaytrion.com/guides/blast-radius-aws-remediation/","image":"https://vaytrion.com/assets/og-vaytrion.png","datePublished":"2026-12-27","dateModified":"2026-12-27","author":{"@type":"Organization","name":"Vaytrion","url":"https://vaytrion.com/"},"publisher":{"@id":"https://vaytrion.com/#org","@type":"Organization","name":"Vaytrion","logo":{"@type":"ImageObject","url":"https://vaytrion.com/assets/vaytrion-mark.png"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://vaytrion.com/"},{"@type":"ListItem","position":2,"name":"Field notes","item":"https://vaytrion.com/guides/"},{"@type":"ListItem","position":3,"name":"Blast radius in AWS: how to check what a security fix will break","item":"https://vaytrion.com/guides/blast-radius-aws-remediation/"}]}]}</script>
+<link rel="stylesheet" href="/assets/index-seo1.css" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" id="home"><div class="header-inner"><a class="brand " href="/#home" aria-label="Vaytrion home"><img width="200" height="50" alt="Vaytrion" src="/assets/home-v1/vaytrion-logo.svg"></a><nav class="desktop-navigation" aria-label="Main navigation"><a href="/aegis-graph">Aegis Graph</a><a href="/how-it-works">How it works</a><a href="/pilot">Pilot</a><a href="/guides/">Field notes</a><a href="/about">About</a></nav><div class="desktop-action"><a class="primary-button" href="/pilot"><span class="primary-button-label">Request a pilot</span></a></div><button class="menu-toggle" aria-label="Open navigation" aria-controls="mobile-navigation" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"></path></svg></button></div></header><dialog id="mobile-navigation" class="mobile-navigation" aria-label="Main navigation"><div class="mobile-navigation-top"><a class="brand " href="/#home" aria-label="Vaytrion home"><img width="200" height="50" alt="Vaytrion" src="/assets/home-v1/vaytrion-logo.svg"></a><button class="icon-button" aria-label="Close navigation"><svg xmlns="http://www.w3.org/2000/svg" width="27" height="27" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"></path></svg></button></div><nav aria-label="Mobile main navigation"><a href="/aegis-graph">Aegis Graph</a><a href="/how-it-works">How it works</a><a href="/pilot">Pilot</a><a href="/guides/">Field notes</a><a href="/about">About</a></nav><div class="mobile-navigation-action"><a class="primary-button" href="/pilot"><span class="primary-button-label">Request a pilot</span></a></div><a class="mobile-navigation-contact" href="mailto:hello@vaytrion.com">hello@vaytrion.com</a></dialog>
+<main class="g" id="main" tabindex="-1">
+<p class="crumb"><a href="/">Home</a> / <a href="/guides/">Field notes</a></p>
+<h1>Blast radius in AWS: how to check what a security fix will break</h1>
+<p class="by">Published by Vaytrion on 27 December 2026</p>
+<p>In cloud remediation, blast radius is the set of resources a security fix could affect, beyond the one you are changing. You work it out by listing what depends on the target, following those links a short distance, and then deciding whether the result is small enough to go ahead.</p>
+<p>The term has a second meaning. In incident response, blast radius is how far an attacker could get from a compromised resource. The two use similar maps and answer different questions. This guide is about the first.</p>
+<h2>Why severity can't answer the question</h2>
+<p>Severity tells you how bad it is to leave a finding open. It says nothing about what closing it will do. Two buckets can have the same critical finding. One holds forgotten test files, and the other serves your product images. The finding is identical and the right action is not.</p>
+<h2>What counts as a dependency</h2>
+<div class="tw"><table><thead><tr><th>Resource being fixed</th><th>What may depend on it</th></tr></thead><tbody>
+<tr><td>S3 bucket</td><td>CloudFront distributions, other accounts, applications that read it, pipelines that write to it</td></tr>
+<tr><td>Security group</td><td>Every attached network interface, and other groups that name it as a source</td></tr>
+<tr><td>IAM policy</td><td>Every role, user and group it is attached to, and whatever runs as them</td></tr>
+<tr><td>KMS key</td><td>Every volume, bucket, database and secret encrypted with it</td></tr>
+<tr><td>Subnet or route table</td><td>Everything placed in it</td></tr>
+</tbody></table></div>
+<h2>How to work it out by hand</h2>
+<ol>
+<li><strong>Name the exact change.</strong> "Fix the security group" is too vague. "Remove inbound TCP 22 from 0.0.0.0/0" can be checked.</li>
+<li><strong>List direct dependents.</strong> Use the resource's own API first. For a security group, list its network interfaces and the groups that refer to it. For an IAM policy, run <code>aws iam list-entities-for-policy</code>.</li>
+<li><strong>Follow each link one step further.</strong> An instance behind a load balancer means the load balancer matters too. Two steps is usually enough to find what will hurt.</li>
+<li><strong>Drop links that carry no effect.</strong> Two servers in the same VPC aren't affected by each other's security groups just because they share a network.</li>
+<li><strong>Check actual use.</strong> Logs show which of the possible dependents are real.</li>
+<li><strong>Write down what you couldn't check.</strong> Unknowns are part of the answer.</li>
+</ol>
+<h2>The mistake that makes the number useless</h2>
+<p>The easy error is to follow every link in both directions. A security group belongs to a VPC, and the VPC contains every other security group. Follow the link up and back down, and a one-rule change seems to affect the whole network.</p>
+<p>We met this when testing our own graph. Security groups in a busy VPC were scored as high impact because they shared a VPC with their neighbours. The correction was to follow containment in one direction only. Changing a VPC can affect what is inside it. Changing one thing inside it doesn't affect the rest.</p>
+<p>If your count seems too high, look for a shared container in the path.</p>
+<h2>Turning the count into a decision</h2>
+<p>A count only helps if you agree in advance what it means. These are the limits Aegis Graph uses, and you can use them as a starting point:</p>
+<div class="tw"><table><thead><tr><th>Resources affected</th><th>Decision</th></tr></thead><tbody>
+<tr><td>0 to 3</td><td>Small enough to go ahead, if every other check passes</td></tr>
+<tr><td>4 to 10</td><td>Ask a person who knows the system</td></tr>
+<tr><td>11 or more</td><td>Don't make the change as a quick fix. Plan it</td></tr>
+</tbody></table></div>
+<p>The other checks matter as much as the number:</p>
+<ul>
+<li>Is the resource in production, or does it hold sensitive data?</li>
+<li>Can the change be undone, and have you saved the current state?</li>
+<li>Is your picture of the account recent?</li>
+<li>Do you know what depends on the resource, or have you only failed to find anything?</li>
+</ul>
+<p>The last one catches people out. "We found no dependents" and "there are no dependents" are different statements. When you can't tell which one you have, ask a person.</p>
+<h2>Two worked guides</h2>
+<ul>
+<li><a href="/guides/s3-block-public-access/">Turn on S3 Block Public Access without breaking an application</a></li>
+<li><a href="/guides/close-ssh-security-group/">Close SSH open to the internet without losing access</a></li>
+</ul>
+<div class="box"><h2>See this check run on your own account</h2>
+<p>Aegis Graph maps what depends on a resource, then says whether a fix can go ahead, needs a person or should be refused. Pilots last 30 days, start read-only, and change nothing without your approval.</p>
+<p><a href="/pilot">Request a pilot</a></p></div>
+</main>
+<footer class="site-footer"><div class="shell"><div class="footer-grid"><div class="footer-brand"><a class="brand " href="/#home" aria-label="Vaytrion home"><img width="200" height="50" alt="Vaytrion" src="/assets/home-v1/vaytrion-logo.svg"></a><p>The security that thinks before it acts.</p></div><nav aria-label="Product"><h3>Product</h3><a href="/aegis-graph">Aegis Graph</a><a href="/how-it-works">How it works</a><a href="/pilot">Pilot</a></nav><nav aria-label="Company"><h3>Company</h3><a href="/about">About</a><a href="/guides/">Field notes</a><a href="https://www.linkedin.com/company/vaytrion/" target="_blank" rel="noreferrer">LinkedIn</a></nav><div class="footer-contact"><h3>Contact</h3><a href="mailto:hello@vaytrion.com">hello@vaytrion.com</a><p>Ernakulam, Kerala, India</p></div></div><div class="footer-bottom"><p>© 2026 Vaytrion Technologies Private Limited</p><div class="footer-utilities"><a href="/privacy">Privacy</a><a href="mailto:hello@vaytrion.com?subject=Pilot%20enquiry">Pilot enquiries</a></div></div></div></footer>
+<script>(()=>{const m=document.getElementById('mobile-navigation'),t=document.querySelector('.menu-toggle');t.addEventListener('click',()=>m.showModal());m.querySelector('.icon-button').addEventListener('click',()=>{m.close();t.focus()})})()</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+<svg data-vaytrion-prefix="vay-v1-symbol-color-" xmlns="http://www.w3.org/2000/svg" width="450" height="370" viewBox="0 0 450 370" role="img" aria-label="Vaytrion"><title>Vaytrion</title><defs>
+      <linearGradient id="vay-v1-symbol-color-v-blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4942EF"/><stop offset="1" stop-color="#4F46E5"/></linearGradient>
+      <linearGradient id="vay-v1-symbol-color-v-violet" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#8756F8"/><stop offset="1" stop-color="#A06AFF"/></linearGradient>
+      <clipPath id="vay-v1-symbol-color-v-fold"><path d="M206 17 H391 C418 17 438 43 423 72 L291 284 L245 204 L320 84 H175 L171 76 Z"/></clipPath>
+      <clipPath id="vay-v1-symbol-color-v-symbol"><path d="M24 19 L123 20 L282 297 L261 334 C254 344 243 349 231 349 C220 350 210 344 204 333 Z"/><path d="M206 17 H391 C418 17 438 43 423 72 L291 284 L245 204 L320 84 H175 L171 76 Z"/></clipPath>
+    </defs><g class="vay-v1-symbol-color-mark">
+      <g class="vay-v1-symbol-color-left-part"><path fill="url(#vay-v1-symbol-color-v-blue)" d="M24 19 L123 20 L282 297 L261 334 C254 344 243 349 231 349 C220 350 210 344 204 333 Z"/></g>
+      <g class="vay-v1-symbol-color-right-part"><path fill="url(#vay-v1-symbol-color-v-violet)" d="M206 17 H391 C418 17 438 43 423 72 L291 284 L245 204 L320 84 H175 L171 76 Z"/>
+      <path clip-path="url(#vay-v1-symbol-color-v-fold)" fill="#5147E8" d="M 298,123 L 345,204 L 290,292 L 242,206 Z"/></g>
+    </g></svg>
